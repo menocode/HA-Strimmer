@@ -43,6 +43,7 @@ export const BOOTSTRAP_KEYS = new Set([
   // Whose X-Forwarded-For is believed. A mistake here moves every panel onto one address, so it
   // belongs where it can be fixed when the console is what is broken.
   'trusted_proxies',
+  'client_display_aliases',
 ]);
 
 // Options a past version had and this one does not.
