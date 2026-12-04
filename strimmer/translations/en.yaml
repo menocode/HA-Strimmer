@@ -224,6 +224,9 @@ configuration:
       observational: it never decides what a client is served, because an mDNS name is a label a
       device chose for itself and matching it against Home Assistant device names would be
       guesswork. Turn off if you do not want the app sending multicast queries.
+  client_display_aliases:
+    name: Client display aliases
+    description: Friendly labels for exact IP addresses in the signed-in Clients list.
   mdns_services:
     name: mDNS service types to look for
     description: >-

@@ -568,3 +568,13 @@ reconnect storm and served panels the wrong allowlist (see `2026.09.11.02` in th
 
 If your panels navigate between dashboards, either set `by_dashboard: false` to serve the
 union, or make the navigation a full page load.
+
+### Client display aliases
+
+Set `client_display_aliases` in the add-on options to show a friendly name for an exact IP in the signed-in Clients panel. Aliases apply to connected clients and recent history, and the IP remains visible beneath the name. An alias has no effect on authentication, routing, dashboard selection, or trimming. Use a DHCP reservation if the name should follow a device on the local network.
+
+```yaml
+client_display_aliases:
+  - ip: "192.0.2.20"
+    name: "Wall tablet"
+```

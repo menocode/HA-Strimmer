@@ -91,7 +91,7 @@ const inAddon = !!process.env.SUPERVISOR_TOKEN;
 // Bump together with config.yaml `version`. Logged at boot so the add-on log shows exactly
 // which code is running — the only reliable way to tell a Rebuild actually picked up changes
 // (a local add-on bakes in whatever files are in the host's /addons folder, not GitHub).
-const VERSION = '2026.11.22.1';
+const VERSION = '2026.11.22.1-alias.1';
 
 const toList = (v) => (Array.isArray(v) ? v : String(v ?? '').split(/[\n,]/))
   .map((s) => String(s).trim()).filter(Boolean);
@@ -5528,6 +5528,9 @@ const statsServer = http.createServer(async (req, res) => {
     // So the page can stop offering what this viewer would be refused (the admin pause, someone
     // else's resume, pins).
     out.viewer = { ingress, admin };
+    // Keep user-defined names in the signed-in panel and out of routing and history.
+    if (ingress) out.clientDisplayAliases = Array.isArray(YAML_OPT.client_display_aliases)
+      ? YAML_OPT.client_display_aliases : [];
     res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
     return res.end(JSON.stringify(out, null, 2));
   }
