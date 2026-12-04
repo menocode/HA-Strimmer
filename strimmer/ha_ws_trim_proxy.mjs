@@ -5528,6 +5528,9 @@ const statsServer = http.createServer(async (req, res) => {
     // So the page can stop offering what this viewer would be refused (the admin pause, someone
     // else's resume, pins).
     out.viewer = { ingress, admin };
+    // Keep user-defined names in the signed-in panel and out of routing and history.
+    if (ingress) out.clientDisplayAliases = Array.isArray(YAML_OPT.client_display_aliases)
+      ? YAML_OPT.client_display_aliases : [];
     res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
     return res.end(JSON.stringify(out, null, 2));
   }

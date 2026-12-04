@@ -799,6 +799,9 @@ let liveClients = [];
 let dayClients = [];
 let clRange = 'live';
 let clFilter = '';
+let clientDisplayAliases = new Map();
+const clientDisplayName = (c) => clientDisplayAliases.get(c.ip)
+  || c.device?.name || c.device?.kind || c.ip || '?';
 
 // Every fact about a client, in the order the old table had its columns. They are all still here;
 // they moved from fourteen columns to the detail of one row.
@@ -841,7 +844,7 @@ const deviceIcon = (c) => {
 
 function renderClients() {
   const src = (clRange === 'day' ? dayClients : liveClients).map((c) => ({
-    c, txt: CL_FIELDS.map(([, get]) => String(get(c) ?? '')).join(' ').toLowerCase(),
+    c, txt: [clientDisplayName(c), ...CL_FIELDS.map(([, get]) => get(c))].join(' ').toLowerCase(),
   }));
   // Filter on what the row SHOWS: the person is typing what they can see.
   const q = clFilter.toLowerCase();
@@ -858,11 +861,10 @@ function renderClients() {
   for (const { c } of list) {
     const n = (seen.get(c.ip) || 0) + 1;
     seen.set(c.ip, n);
-    const name = c.device ? (c.device.name || c.device.kind) : (c.ip || '?');
     host.append(accRow({
       key: `cl|${clRange}|${c.ip}|${n}`,
       icon: deviceIcon(c),
-      title: name,
+      title: clientDisplayName(c),
       sub: [c.ip, c.user, c.dashboard || 'union', clRange === 'day'
         ? dur(c.lastSeenSec) + ' ago' : dur(c.connectedSec)].filter(Boolean).join(' · '),
       chip: chip(`${c.allowSize ?? '?'} entities`),
@@ -1607,6 +1609,9 @@ async function tick() {
     (v.kept || []).length ? (v.kept || []).join(', ') : '—',
   ]);
 
+  clientDisplayAliases = new Map((s.clientDisplayAliases || [])
+    .filter(({ ip, name }) => typeof ip === 'string' && typeof name === 'string' && name.trim())
+    .map(({ ip, name }) => [ip.trim(), name.trim()]));
   liveClients = s.clients.list || [];
   dayClients = s.clients.recent || [];
   renderClients();
